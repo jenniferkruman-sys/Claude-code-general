@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping watch</title>
+<meta name="claude:search" content="A personal shopping watchlist and price tracker. Add an item you want with a photo, size, budget and city, then compare offers found online and in physical shops, with price history, promotions and a buy, wait or skip verdict. Yellow shelf-label look. Also a deal finder or price-drop alert board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150c);--ink:light-dark(#17150c,#fbf6df);--soft:light-dark(#625d49,#bdb698);--line:light-dark(#dcd7c3,#454029);--tag:#ffd60a;--red:light-dark(#c8102e,#ff7384);--field:light-dark(#fff,#242114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+header,main{padding:28px max(5vw,16px)}
+header{background:var(--tag);color:#17150c}
+header>div,main{max-width:1240px;margin:auto}
+main{max-width:calc(1240px + 10vw)}
+header>div{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1.05;margin:0}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:700}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:4px 0}
+button,.go{font:500 16px Rubik,Arial,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.main{background:#17150c;color:#fff;border-color:#17150c}
+.quiet{border-color:transparent;text-decoration:underline;padding-inline:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.want{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px 0;border-bottom:2px solid var(--line)}
+.want>aside img{width:100%;max-height:260px;object-fit:cover;border-radius:6px;display:block;margin-bottom:12px}
+.want.off{opacity:.65}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.offer{border:2px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}
+.price{background:var(--tag);color:#17150c;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.price b{font-size:32px;font-weight:900;line-height:1.1}
+.body{padding:12px 14px}
+.soft{color:var(--soft);font-size:14px}
+.promo{color:var(--red);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hist{display:flex;align-items:end;gap:2px;height:36px;margin-top:8px}
+.hist i{flex:1;max-width:14px;background:var(--soft)}.hist i:last-child{background:var(--red)}
+.empty{padding:20px 14px;border:2px dashed var(--line);border-radius:6px;color:var(--soft)}
+#start{max-width:620px;padding:32px 0}
+dialog{width:min(640px,calc(100vw - 24px));max-height:90vh;overflow:auto;border:0;border-radius:8px;padding:24px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wide{grid-column:1/-1}
+label{font-weight:500;display:block}
+input,select,textarea{font:16px Rubik,Arial,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);display:block;margin-top:4px}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#17150c;color:#fff;border:2px solid var(--tag);border-radius:6px;padding:8px 16px;display:flex;gap:12px;align-items:center}
+@media(max-width:760px){.want{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sides,form{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div><div><h1>Shopping watch</h1><p id="status" role="status">Loading your list…</p></div><button class="main" id="add">Add an item</button></div></header>
+<main><div id="list"></div>
+<div id="start" hidden><h2>What are you looking for?</h2><p>Add an item with a photo, its size, your maximum price and your city. The next check looks online and in shops near you, and you hear about it only when an offer is worth ordering.</p></div></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Add an item</h2><form id="f">
+<label class="wide">What is it?<input id="title" required maxlength="120" dir="auto" placeholder="Three-seat sofa"></label>
+<label>Category<select id="category"><option>Furniture and home</option><option>Clothing</option><option>Shoes</option><option>Kids</option><option>Electronics</option><option>Appliances</option><option>Beauty</option><option>Craft supplies</option><option>Other</option></select></label>
+<label>Size or dimensions<input id="size" maxlength="120" dir="auto" placeholder="Max 220 cm wide"></label>
+<label class="wide">Must have, and what to avoid<textarea id="notes" rows="3" maxlength="1000" dir="auto" placeholder="Washable cover, light colour. No leather."></textarea></label>
+<label class="wide">Example photo<input id="photo" type="file" accept="image/*"></label>
+<label>Maximum total, with delivery (optional)<input id="budget" type="number" min="1" step="any" inputmode="decimal"></label>
+<label>Currency<select id="currency"><option>ILS</option><option>EUR</option><option>USD</option></select></label>
+<label>City<input id="city" required maxlength="80" dir="auto"></label>
+<label>Where to look<select id="channel"><option value="both">Online and in person</option><option value="online">Online only</option><option value="in_person">In person only</option></select></label>
+<label>How far you'd travel, km<input id="radius" type="number" min="1" max="300" value="30"></label>
+<label>Needed by (optional)<input id="deadline" type="date"></label>
+<p id="err" class="wide promo" role="alert" hidden></p>
+<div class="wide acts"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button class="quiet">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=['title','category','size','notes','budget','currency','city','channel','radius','deadline'];
+let db,assets,wants=null,offers=null,runs=[],editing=null,undo,tt;
+const num=v=>typeof v==='number'&&isFinite(v);
+const money=(v,c)=>{if(!num(v))return'?';try{return new Intl.NumberFormat('en-IL',{style:'currency',currency:c||'ILS',maximumFractionDigits:v%1?2:0}).format(v)}catch{return v+' '+c}};
+const day=s=>{if(!s)return'';const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const link=u=>/^https:\/\//.test(u||'')?E(u):'';
+const rank={buy:0,wait:1,skip:2},verdict={buy:'Buy now',wait:'Wait',skip:'Skip'};
+const cost=o=>num(o.total)?o.total:num(o.price)?o.price:1e12;
+function offer(o,w){
+  const h=(Array.isArray(o.history)?o.history:[]).filter(x=>num(x?.price)).slice(-30),mx=Math.max(1,...h.map(x=>x.price)),u=link(o.url);
+  const over=num(o.total)&&num(w.budget)&&o.currency===w.currency?o.total-w.budget:null;
+  return `<article class="offer"><div class="price"><b>${E(money(num(o.total)?o.total:o.price,o.currency))}</b><strong>${E(verdict[o.verdict]||'New')}</strong></div><div class="body">
+<strong dir="auto">${E(o.title)}</strong><p dir="auto">${E(o.store)}${o.branch?', '+E(o.branch):''}</p>
+${o.promo?`<p class="promo" dir="auto">${E(o.promo)}${o.promoEnds?' (ends '+E(day(o.promoEnds))+')':''}</p>`:''}
+${o.reason?`<p dir="auto">${E(o.reason)}</p>`:''}
+<p class="soft">${num(o.total)?'Total with delivery':'Delivery cost not stated'}${over==null?'':over>0?', '+E(money(over,w.currency))+' over budget':', '+E(money(-over,w.currency))+' under budget'}. ${o.verified?'Price read on the shop page':'From a search result, check the price'}${o.lastSeen?', '+E(day(o.lastSeen)):''}.</p>
+${h.length>1?`<div class="hist" role="img" aria-label="Price history from ${E(money(h[0].price,o.currency))} to ${E(money(h.at(-1).price,o.currency))}">${h.map(x=>`<i style="height:${Math.max(6,x.price/mx*100)}%" title="${E(day(x.date)+' '+money(x.price,o.currency))}"></i>`).join('')}</div>`:''}
+<div class="acts">${u?`<a class="go" href="${u}" target="_blank" rel="noopener">Open shop</a>`:''}<button class="quiet" data-a="bought" data-o="${E(o.id)}">Bought it</button><button class="quiet" data-a="no" data-o="${E(o.id)}">Not right</button></div></div></article>`}
+function side(w,ch,name){
+  if(w.channel!=='both'&&w.channel!==ch)return'';
+  const l=(offers||[]).filter(o=>o.wantId===w.id&&o.channel===ch&&!o.dismissed).sort((a,b)=>(rank[a.verdict]??1)-(rank[b.verdict]??1)||cost(a)-cost(b)).slice(0,5);
+  return `<section><h3>${name}</h3>${l.map(o=>offer(o,w)).join('')||`<div class="empty">${w.lastChecked?'Nothing suitable found yet.':'Waiting for the first check.'}</div>`}</section>`}
+function draw(){
+  if(!wants)return;
+  const live=wants.filter(w=>w.status!=='deleted').sort((a,b)=>(a.status!=='active')-(b.status!=='active')||String(b.createdAt).localeCompare(String(a.createdAt)));
+  const n=live.filter(w=>w.status==='active').length,last=runs.map(r=>r.at).filter(Boolean).sort().at(-1);
+  $('status').textContent=`${n} item${n===1?'':'s'} being watched. ${last?'Last check '+new Date(last).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'No check has run yet'}.`;
+  $('start').hidden=live.length>0;
+  $('list').innerHTML=live.map(w=>`<article class="want ${w.status==='active'?'':'off'}"><aside>${w.photoId?`<img src="/_blob/${encodeURIComponent(w.photoId)}" alt="Example photo for ${E(w.title)}">`:''}
+<h2 dir="auto">${E(w.title)}</h2><p><strong>${num(w.budget)?'Up to '+E(money(w.budget,w.currency)):'No budget set'}</strong></p>${w.size?`<p dir="auto">${E(w.size)}</p>`:''}${w.notes?`<p dir="auto">${E(w.notes)}</p>`:''}
+<p class="soft" dir="auto">${E(w.city)}${w.channel!=='online'&&w.radius?', within '+E(w.radius)+' km':''}${w.deadline?'. Needed by '+E(day(w.deadline)):''}${w.status==='active'?'':'. '+(w.status==='bought'?'Bought':'Paused')}</p>
+<div class="acts"><button class="quiet" data-a="edit" data-w="${E(w.id)}">Edit</button><button class="quiet" data-a="pause" data-w="${E(w.id)}">${w.status==='active'?'Pause':'Watch again'}</button><button class="quiet" data-a="del" data-w="${E(w.id)}">Remove</button></div></aside>
+<div class="sides">${side(w,'online','Online')}${side(w,'in_person','In person')}</div></article>`).join('')}
+function toast(m,fn){clearTimeout(tt);undo=fn;$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!fn;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,8000)}
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
+const put=async(p,d)=>{try{await db.doc(p).update(d);return true}catch(e){toast('Not saved: '+(e?.message||'try again'))}};
+function open(w,draft){editing=w?.id||null;$('f').reset();const src=draft||w||{city:wants?.[0]?.city};F.forEach(k=>{if(src?.[k]!=null)$(k).value=src[k]});$('dt').textContent=w?'Edit item':'Add an item';$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal()}
+const read=()=>Object.fromEntries(F.map(k=>[k,$(k).value.trim()]));
+$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();
+async function shrink(file){const b=await createImageBitmap(file),s=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(v=>v?r(v):j(Error('unreadable photo')),'image/jpeg',.85))}
+$('f').onsubmit=async e=>{e.preventDefault();$('save').disabled=true;$('err').hidden=true;
+  try{if(!db)throw Error('storage is not available here. Open the page signed in to claude.ai');
+    const d=read();d.budget=+d.budget||null;d.radius=+d.radius||30;const file=$('photo').files[0];
+    if(file){if(!assets)throw Error('photo upload is not available here');d.photoId=(await assets.upload(await shrink(file))).id}
+    d.updatedAt=new Date().toISOString();
+    if(editing)await db.doc('wants/'+editing).update(d);
+    else await db.doc('wants/w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({...d,status:'active',createdAt:d.updatedAt});
+    $('f').reset();$('dlg').close();toast('Saved. It is included in the next check.')
+  }catch(x){$('err').textContent='Not saved: '+(x?.message||'try again');$('err').hidden=false}
+  $('save').disabled=false};
+$('list').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,w=wants.find(x=>x.id===b.dataset.w),o=offers?.find(x=>x.id===b.dataset.o);
+  if(a==='edit')open(w);
+  if(a==='pause')put('wants/'+w.id,{status:w.status==='active'?'paused':'active'});
+  if(a==='del'){const s=w.status;if(await put('wants/'+w.id,{status:'deleted'}))toast('Removed.',()=>put('wants/'+w.id,{status:s}))}
+  if(a==='no'&&await put('offers/'+o.id,{dismissed:true}))toast('Hidden. Similar offers will be avoided.',()=>put('offers/'+o.id,{dismissed:false}));
+  if(a==='bought'&&await put('wants/'+o.wantId,{status:'bought',boughtOffer:o.id}))toast('Marked as bought. Checks stop for it.',()=>put('wants/'+o.wantId,{status:'active',boughtOffer:null}))};
+const start=d=>{if(d?.open){open(null,d.draft);editing=d.editing;$('dt').textContent=editing?'Edit item':'Add an item'}};
+const hot=window.claude?.hot;hot?.snapshot(()=>({open:$('dlg').open,editing,draft:read()}));
+hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{
+  const slow=setTimeout(()=>{if(!wants)$('status').textContent='Still loading. If this stays, reopen the page signed in to claude.ai.'},10000);
+  const bad=()=>{clearTimeout(slow);$('status').textContent='Your list could not be loaded. Reopen the page signed in to claude.ai.'};
+  try{db=await claude.use('db');assets=await claude.use('assets')}catch{}
+  if(!db)return bad();
+  const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(d=>({...d.data(),id:d.id})));draw()},bad);
+  sub('wants',v=>{wants=v;clearTimeout(slow)});sub('offers',v=>offers=v);sub('runs',v=>runs=v);
+})();
+}
+</script></body></html>
