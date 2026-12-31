@@ -39,6 +39,7 @@ main .main{background:var(--tag);color:var(--ontag);border-color:var(--tag)}
 .body{padding:12px 14px}
 .soft{color:var(--soft);font-size:14px}.promo{color:var(--red);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+a{color:inherit}.pk{margin:10px 0}.pk b{white-space:nowrap}.pk a{display:inline-block;padding:4px 0}.org{display:block;max-width:460px;margin:0 0 14px}.org .soft{display:block;font-weight:400;margin-top:4px}
 .worth{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px;max-width:640px}.worth h2{margin:0;font-size:18px;font-family:inherit;font-weight:400;color:var(--soft)}.worth .say{font:500 28px/1.2 var(--serif);margin:2px 0 6px}.worth h3{margin:18px 0 6px}
 .plot{position:relative;direction:ltr}.plot svg{display:block;width:100%;stroke:none;touch-action:pan-y}.plot text{font:14px Assistant,"Source Sans 3",Arial,sans-serif;fill:var(--ink);unicode-bidi:plaintext;stroke:var(--bg);stroke-width:4;paint-order:stroke;stroke-linejoin:round}.plot .ax{fill:var(--soft);font-size:13px}.plot .grid1{stroke:var(--line);stroke-width:1}.plot .avg{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}.plot .ln{fill:none;stroke:var(--tag);stroke-width:2}.plot .dot{fill:var(--tag);stroke:var(--bg);stroke-width:2}.plot .shop{fill:var(--soft);stroke:var(--bg);stroke-width:2}.plot .sale{fill:var(--red);stroke:var(--bg);stroke-width:2}.plot .cross{stroke:var(--soft);stroke-width:1}
 .tip{position:absolute;top:0;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;pointer-events:none;white-space:nowrap}
@@ -105,6 +106,17 @@ html[lang=he] [dir=auto],html[lang=he] input{text-align:right}html:not([lang=he]
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
+"Pickup at the shop":["Retrait en magasin", "איסוף מהחנות", "Самовывоз из магазина"],
+"Pickup point or locker":["Point relais ou consigne", "נקודת איסוף או לוקר", "Пункт выдачи или постамат"],
+"No pickup":["Pas de retrait", "אין איסוף", "Без самовывоза"],
+"Pickup not checked yet":["Retrait pas encore vérifié", "האיסוף עדיין לא נבדק", "Самовывоз ещё не проверен"],
+"Branch near you":["Magasin près de vous", "סניף קרוב", "Ближайший филиал"],
+"Ask the shop if you can collect there.":["Demandez au magasin si le retrait y est possible.", "כדאי לברר עם החנות אם אפשר לאסוף משם.", "Уточните в магазине, можно ли забрать там."],
+"You choose the point at checkout.":["Le point se choisit au moment du paiement.", "בוחרים את הנקודה בקופה.", "Пункт выбирается при оформлении."],
+"Total with pickup":["Total avec retrait", "סה״כ באיסוף", "Итого с самовывозом"],
+"{0} km":["{0} km", "{0} ק״מ", "{0} км"],
+"Distances from":["Distances depuis", "מרחקים מ־", "Расстояния от"],
+"Straight-line distance. The drive is longer.":["Distance à vol d'oiseau. Le trajet est plus long.", "מרחק בקו אווירי. הנסיעה ארוכה יותר.", "Расстояние по прямой. Дорога длиннее."],
 "Is it a good price?":["Est-ce un bon prix ?", "האם זה מחיר טוב?", "Хорошая ли это цена?"],
 "Good price so far":["Bon prix pour l'instant", "מחיר טוב בינתיים", "Пока цена хорошая"],
 "Too early to say":["Trop tôt pour le dire", "מוקדם מדי לקבוע", "Пока рано судить"],
@@ -139,7 +151,7 @@ const T={
 "Total for {0} units":["Total pour {0} unités","סה״כ עבור {0} יחידות","Итого за {0} шт."],
 "Delivery":["Livraison","משלוח","Доставка"],
 "Total to pay":["Total à payer","סה״כ לתשלום","Итого к оплате"],
-"free":["gratuite","חינם","бесплатно"],
+"free":["sans frais","חינם","бесплатно"],
 "not stated":["non indiquée","לא צוין","не указана"],
 "Back":["Retour", "חזרה", "Назад"],
 "Back to home":["Retour à l'accueil", "חזרה לדף הבית", "На главную"],
@@ -290,6 +302,17 @@ const shown=()=>(offers||[]).filter(o=>!o.dismissed&&want(o.wantId)?.status==='a
 const S=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const icon=c=>S({'Furniture and home':'M5 11V7h14v4M3 11h3v4h12v-4h3v7H3zM5 18v2M19 18v2',Clothing:'M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z',Kids:'M7 3h10l1 18h-4l-2-12-2 12H6zM7 6h10',Shoes:'M3 8v9h18v-3c-5 0-8-2-10-6zM3 14h8',Appliances:'M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 5h-2M8 5V3M12 5V3',Electronics:'M4 5h16v11H4zM9 20h6M12 16v4'}[c]||'M3 12V4h8l10 10-8 8zM7 8h.01');
 const pic=w=>{const id=w?.photoId||(offers||[]).filter(o=>o.wantId===w?.id&&!o.dismissed&&o.photoId).sort(order)[0]?.photoId;return id?`<img class="pic" src="/_blob/${encodeURIComponent(id)}" alt="">`:`<span class="pic">${icon(w?.category)}</span>`};
+/* starting points for distances: area, not an address */
+const AREAS={carmel:[32.805,34.985,'Haifa, Carmel Center','Haïfa, Centre du Carmel','חיפה, מרכז הכרמל','Хайфа, центр Кармеля'],downtown:[32.818,34.997,'Haifa, Downtown','Haïfa, ville basse','חיפה, העיר התחתית','Хайфа, Нижний город'],hadar:[32.809,34.998,'Haifa, Hadar','Haïfa, Hadar','חיפה, הדר','Хайфа, Адар'],ahuza:[32.785,34.985,'Haifa, Ahuza','Haïfa, Ahuza','חיפה, אחוזה','Хайфа, Ахуза'],denya:[32.766,34.99,'Haifa, Denya','Haïfa, Denya','חיפה, דניה','Хайфа, Дания'],neve:[32.786,35.012,"Haifa, Neve Sha'anan","Haïfa, Neve Sha'anan",'חיפה, נווה שאנן','Хайфа, Неве-Шаанан'],uni:[32.762,35.019,'University of Haifa','Université de Haïfa','אוניברסיטת חיפה','Хайфский университет'],bat:[32.832,34.979,'Haifa, Bat Galim','Haïfa, Bat Galim','חיפה, בת גלים','Хайфа, Бат-Галим'],haim:[32.828,35.063,'Kiryat Haim','Kiryat Haïm','קריית חיים','Кирьят-Хаим'],bialik:[32.838,35.085,'Kiryat Bialik','Kiryat Bialik','קריית ביאליק','Кирьят-Бялик'],nesher:[32.768,35.04,'Nesher','Nesher','נשר','Нешер'],tira:[32.762,34.971,'Tirat Carmel','Tirat Carmel','טירת כרמל','Тират-Кармель']};
+const from=w=>AREAS[me.from]||(/haifa|ha[iï]fa|חיפה|хайфа/i.test(w?.city||'')?AREAS.carmel:null);
+const dist=(a,p)=>{const R=Math.PI/180,h=Math.sin((p.lat-a[0])*R/2)**2+Math.cos(a[0]*R)*Math.cos(p.lat*R)*Math.sin((p.lon-a[1])*R/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const kmText=k=>t('{0} km',new Intl.NumberFormat(LOC[lang],{maximumFractionDigits:k<10?1:0}).format(k));
+function places(o){const a=from(want(o.wantId));return(Array.isArray(o.pickup?.places)?o.pickup.places:[]).filter(p=>p?.address).map(p=>({...p,km:a&&num(p.lat)&&num(p.lon)?dist(a,p):null})).sort((x,y)=>(x.km??1e9)-(y.km??1e9)).slice(0,2)}
+function pickup(o){const p=o.pickup,k=p?.type,head=!k?'Pickup not checked yet':k==='none'?'No pickup':k==='point'?'Pickup point or locker':p.confirmed?'Pickup at the shop':'Branch near you',l=places(o);
+  const q=num(p?.price),tot=q&&num(o.price)?o.price+p.price:null;
+  return `<div class="pk"><p><strong>${E(t(head))}</strong>${q?': '+E(p.price>0?money(p.price,o.currency):t('free')):''}</p>${l.map(x=>`<p dir="auto"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${num(x.lat)&&num(x.lon)?x.lat+','+x.lon:encodeURIComponent(x.address)}" target="_blank" rel="noopener">${E(x.tr?.[lang]||x.address)}</a>${x.km!=null?` <b>${E(kmText(x.km))}</b>`:''}</p>`).join('')}${k==='point'?`<p class="soft">${E(t('You choose the point at checkout.'))}</p>`:k==='branch'&&!p.confirmed?`<p class="soft">${E(t('Ask the shop if you can collect there.'))}</p>`:''}${tot!=null&&tot!==o.total?`<p>${E(t('Total with pickup'))}: <strong>${E(money(Math.round(tot*100)/100,o.currency))}</strong></p>`:''}</div>`}
+const origin=w=>{const a=from(w);if(!(offers||[]).some(o=>o.wantId===w.id&&!o.dismissed&&o.pickup?.places?.length))return'';const cur=Object.keys(AREAS).find(k=>AREAS[k]===a)||'';
+  return `<label class="org">${E(t('Distances from'))}<select id="from">${cur?'':'<option value=""></option>'}${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${k===cur?'selected':''}>${E(v[2+LL.indexOf(lang)])}</option>`).join('')}</select><span class="soft">${E(t('Straight-line distance. The drive is longer.'))}</span></label>`};
 function sums(o){const q=o.qty>1?o.qty:1,u=num(o.unit)?o.unit:num(o.price)?o.price/q:null;if(u==null)return'';
   const m=x=>E(money(Math.round(x*100)/100,o.currency)),cut=num(o.list)&&o.list>u,R=(k,v,c='',...a)=>`<tr class="${c}"><th scope="row">${E(t(k,...a))}</th><td>${v}</td></tr>`,ship=num(o.total)?o.total-u*q:null;
   return `<table class="sum">${cut?R('Regular price, 1 unit',m(o.list)):''}${R(cut?'Discount price, 1 unit':'Price, 1 unit',m(u)+(cut?` (−${Math.round((1-u/o.list)*100)}%)`:''),cut?'cut':'')}${q>1?R('Total for {0} units',m(u*q),'',q):''}${o.channel==='in_person'?'':R('Delivery',ship==null?E(t('not stated')):ship>.005?m(ship):E(t('free')))}${ship==null?'':R('Total to pay',m(o.total),'pay')}</table>`}
@@ -298,9 +321,9 @@ function offer(o,feed){
   const over=num(o.total)&&num(w?.budget)&&o.currency===w.currency?o.total-w.budget:null,v=verdict[o.verdict]?o.verdict:'wait';
   return `<article class="offer ${v}"><div class="price"><b>${E(money(num(o.total)?o.total:o.price,o.currency))}</b><strong>${E(t(verdict[v]))}</strong><span>${E(t(num(o.total)?(o.channel==='in_person'?'Total at the shop':'Total with delivery'):'Before delivery'))}</span></div>${o.photoId?`<img class="shot" src="/_blob/${encodeURIComponent(o.photoId)}" alt="${E(L(o,'title'))}">`:''}<div class="body">
 <strong dir="auto">${E(L(o,'title'))}</strong><p dir="auto">${E(t(o.channel==='in_person'?'In person':'Online'))}: ${E(o.store)}${o.branch?', '+E(o.branch):''}</p>
-${sums(o)}${o.promo?`<p class="promo" dir="auto">${E(L(o,'promo'))}${o.promoEnds?' ('+E(t('ends {0}',day(o.promoEnds)))+')':''}</p>`:''}
+${sums(o)}${pickup(o)}${o.promo?`<p class="promo" dir="auto">${E(L(o,'promo'))}${o.promoEnds?' ('+E(t('ends {0}',day(o.promoEnds)))+')':''}</p>`:''}
 ${o.reason?`<p dir="auto">${E(L(o,'reason'))}</p>`:''}
-<p class="soft">${over==null?'':E(t(over>0?'{0} over budget':'{0} under budget',money(Math.abs(over),w.currency)))+'. '}${E(t(o.verified?'Price confirmed on the page':'From a web search, check the price'))}${o.lastSeen?', '+E(day(o.lastSeen)):''}.</p>
+<p class="soft">${over==null?'':E(t(over>0?'{0} over budget':'{0} under budget',money(Math.abs(over),w.currency)))+'. '}${E(t(o.verified?'Price confirmed on the page':'From a web search, check the price'))}${o.lastSeen?', '+E(day(o.lastSeen).replace(/\.$/,'')):''}.</p>
 <div class="acts">${u?`<a class="go" href="${u}" target="_blank" rel="noopener">${E(t(o.channel==='in_person'?'See product':'Order at shop'))}</a>`:''}<button class="quiet" data-a="bought" data-id="${E(o.id)}">${E(t('Bought it'))}</button><button class="quiet" data-a="no" data-id="${E(o.id)}">${E(t('Not right'))}</button></div></div></article>`}
 let weeks=0;
 const unit=o=>num(o.unit)?o.unit:num(o.price)?o.price/(o.qty>1?o.qty:1):null,DAY=864e5,at=d=>Date.parse(d+'T00:00:00'),okDay=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');
@@ -384,7 +407,7 @@ item(id){const w=want(id);if(!w)return `<div class="empty">${E(t('This search is
   return `<div class="hero">${pic(w)}<div><strong>${E(num(w.budget)?t('Up to {0}',money(w.budget,w.currency)):t('No maximum set'))}</strong>${w.who?`<p dir="auto">${E(t('For {0}',w.who))}</p>`:''}${w.size?`<p dir="auto">${E(L(w,'size'))}</p>`:''}${w.notes?`<p dir="auto">${E(L(w,'notes'))}</p>`:''}<p class="soft" dir="auto">${E(w.city)}${w.channel!=='online'&&w.radius?', '+E(t('within {0} km',w.radius)):''}${w.deadline?'. '+E(t('Needed by {0}',day(w.deadline))):''}</p></div></div>
 <div class="acts">${lim.webSearch&&w.status==='active'?`<button class="main" data-a="check" data-id="${E(id)}" ${b?'disabled':''}>${E(t(b?'Searching shops…':'Check now'))}</button>`:''}<button class="quiet" data-a="edit" data-id="${E(id)}">${E(t('Edit'))}</button><button class="quiet" data-a="pause" data-id="${E(id)}">${E(t(w.status==='active'?'Pause':'Watch again'))}</button><button class="quiet" data-a="del" data-id="${E(id)}">${E(t('Remove'))}</button></div>
 ${worth(w)}${both?`<div class="seg">${[['both','All'],['online','Online'],['in_person','In person']].map(([k,x])=>`<button data-a="seg" data-id="${k}" aria-pressed="${s===k}">${E(t(x))}</button>`).join('')}</div>`:`<h2>${E(t('Offers'))}</h2>`}
-${l.length?cards(l):`<div class="empty">${E(t(b?'Searching. This can take a minute.':w.lastChecked?'Nothing suitable found here yet.':'No check has run yet'))}</div>`}`}};
+${origin(w)}${l.length?cards(l):`<div class="empty">${E(t(b?'Searching. This can take a minute.':w.lastChecked?'Nothing suitable found here yet.':'No check has run yet'))}</div>`}`}};
 function route(){const h=location.hash.slice(1);return h==='add'?['add']:h==='deals'?['deals']:h.startsWith('item-')?['item',h.slice(5)]:['home']}
 const hello=()=>{const h=new Date().getHours();return t(h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(me.name?', '+me.name:'')};
 function draw(){
@@ -471,6 +494,7 @@ $('view').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)ret
   if(a==='del'){const s=w.status;if(await put('wants/'+id,{status:'deleted'})){location.hash='home';toast(t('Removed.'),()=>put('wants/'+id,{status:s}))}}
   if(a==='no'&&await put('offers/'+id,{dismissed:true}))toast(t('Hidden. Similar offers will be avoided.'),()=>put('offers/'+id,{dismissed:false}));
   if(a==='bought'&&await put('wants/'+o.wantId,{status:'bought',boughtOffer:id}))toast(t('Marked as bought. Checks stop for it.'),()=>put('wants/'+o.wantId,{status:'active',boughtOffer:null}))};
+$('view').onchange=e=>{if(e.target.id!=='from'||!AREAS[e.target.value])return;const v=e.target.value,old=me.from;me={...me,from:v};draw();db?.doc('profile/me').update({from:v}).catch(x=>{me={...me,from:old};draw();toast(t('Not saved: {0}',x?.message||''))})};
 $('category').querySelectorAll('option').forEach(o=>o.value=o.textContent);
 $('lang').onchange=()=>{const l=$('lang').value;try{localStorage.setItem('sw-lang',l)}catch{}setLang(l);db?.doc('profile/me').update({lang:l}).catch(()=>{})};
 let was='';
