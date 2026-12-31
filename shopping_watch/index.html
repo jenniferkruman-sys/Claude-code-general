@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shopping watch</title>
-<meta name="claude:search" content="A personal shopping app that tracks prices. Add an item from a photo with its size, budget and city, search the web for offers on demand, and see a deals feed with online and in-person offers, price history, promotions and a buy, wait or skip verdict. Searches are grouped by category or by person. Works in English, French, Hebrew and Russian. Aubergine and blush look with bottom tabs. Also a deal finder, wish list or price-drop alert app.">
+<meta name="claude:search" content="A personal shopping app that tracks prices. Add an item from a photo with its size, budget and city, search the web for offers on demand, and see a deals feed with online and in-person offers, price history chart with average and past sales, promotions and a buy, wait or skip verdict. Searches are grouped by category or by person. Works in English, French, Hebrew and Russian. Aubergine and blush look with bottom tabs. Also a deal finder, wish list or price-drop alert app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Spectral:wght@400;500&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a17);--ink:light-dark(#2a0f24,#f9eaf0);--soft:light-dark(#745868,#c9a9b9);--line:light-dark(#ead6dd,#4a2640);--deep:#3d1233;--tag:light-dark(#3d1233,#f3cfdb);--ontag:light-dark(#fff,#2a0f24);--red:light-dark(#b3124f,#ff86ae);--field:light-dark(#fff,#280f22);--tile:light-dark(#f8e9ee,#331529);--serif:"Frank Ruhl Libre",Spectral,Georgia,serif}
@@ -39,8 +39,11 @@ main .main{background:var(--tag);color:var(--ontag);border-color:var(--tag)}
 .body{padding:12px 14px}
 .soft{color:var(--soft);font-size:14px}.promo{color:var(--red);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hist{display:flex;align-items:end;gap:2px;height:36px;margin-top:8px}
-.hist i{flex:1;max-width:14px;background:var(--soft)}.hist i:last-child{background:var(--red)}
+.worth{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px;max-width:640px}.worth h2{margin:0;font-size:18px;font-family:inherit;font-weight:400;color:var(--soft)}.worth .say{font:500 28px/1.2 var(--serif);margin:2px 0 6px}.worth h3{margin:18px 0 6px}
+.plot{position:relative;direction:ltr}.plot svg{display:block;width:100%;stroke:none;touch-action:pan-y}.plot text{font:14px Assistant,"Source Sans 3",Arial,sans-serif;fill:var(--ink);unicode-bidi:plaintext;stroke:var(--bg);stroke-width:4;paint-order:stroke;stroke-linejoin:round}.plot .ax{fill:var(--soft);font-size:13px}.plot .grid1{stroke:var(--line);stroke-width:1}.plot .avg{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}.plot .ln{fill:none;stroke:var(--tag);stroke-width:2}.plot .dot{fill:var(--tag);stroke:var(--bg);stroke-width:2}.plot .shop{fill:var(--soft);stroke:var(--bg);stroke-width:2}.plot .sale{fill:var(--red);stroke:var(--bg);stroke-width:2}.plot .cross{stroke:var(--soft);stroke-width:1}
+.tip{position:absolute;top:0;background:var(--deep);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;pointer-events:none;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:6px}.key span{display:inline-flex;align-items:center;gap:6px}.key svg{width:18px;height:12px;stroke:none}.key .ln{stroke:var(--tag);stroke-width:2}.key .avg{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}.key .sale{fill:var(--red)}
+.worth .seg{margin:0 0 10px}.worth .seg button{font-size:15px;padding:4px 2px}.worth details{margin-top:8px}.worth summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer}.worth table{width:100%;border-collapse:collapse}.worth th,.worth td{text-align:start;padding:6px 8px 6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:16px 14px}
 .tile{color:inherit;text-decoration:none;display:block}.tile .pic{width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;margin-bottom:10px;color:var(--red)}.tile .pic svg{width:44%;height:44%;stroke-width:1.1}
 .tile strong{display:block;line-height:1.25}.tile b{font:500 24px/1.2 var(--serif);display:block;margin-top:2px}
@@ -70,7 +73,6 @@ input,select,textarea{font:16px Assistant,"Source Sans 3",Arial,sans-serif;width
 #pop b{font:500 24px/1.2 var(--serif);display:block}
 #toast button{pointer-events:auto}#toast{pointer-events:none;position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#2a0f24;color:#fff;border:1px solid #f3cfdb;border-radius:14px;padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:2}
 html[lang=he] [dir=auto],html[lang=he] input{text-align:right}html:not([lang=he]) [dir=auto]{text-align:left}
-.hist{direction:ltr}html[lang=he] .hist{justify-content:flex-end}
 #lang{color-scheme:dark;width:auto;min-height:44px;margin:0;background:transparent;color:#fff;border:1px solid #f3cfdb;border-radius:24px;padding:4px 10px}#lang option{color:#2a0f24;background:#fff}
 @media(max-width:560px){#install{display:none}h1{font-size:26px}}
 </style></head><body>
@@ -103,6 +105,33 @@ html[lang=he] [dir=auto],html[lang=he] input{text-align:right}html:not([lang=he]
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
+"Is it a good price?":["Est-ce un bon prix ?", "האם זה מחיר טוב?", "Хорошая ли это цена?"],
+"Good price so far":["Bon prix pour l'instant", "מחיר טוב בינתיים", "Пока цена хорошая"],
+"Too early to say":["Trop tôt pour le dire", "מוקדם מדי לקבוע", "Пока рано судить"],
+"Good time to buy":["Bon moment pour acheter", "זמן טוב לקנות", "Хорошее время для покупки"],
+"Better than average":["Mieux que la moyenne", "טוב מהממוצע", "Лучше средней"],
+"Worth waiting":["Mieux vaut attendre", "כדאי לחכות", "Стоит подождать"],
+"At or near the lowest price in {0} weeks.":["Au plus bas, ou presque, sur {0} semaines.", "המחיר הנמוך ביותר, או קרוב לו, ב־{0} שבועות.", "Минимум или почти минимум за {0} нед."],
+"{0} below the {1}-week average.":["{0} sous la moyenne sur {1} semaines.", "{0} מתחת לממוצע של {1} שבועות.", "На {0} ниже средней за {1} нед."],
+"{0} above the {1}-week average.":["{0} au-dessus de la moyenne sur {1} semaines.", "{0} מעל הממוצע של {1} שבועות.", "На {0} выше средней за {1} нед."],
+"It was {0} at {1} on {2}.":["Il était à {0} chez {1} le {2}.", "המחיר היה {0} ב־{1}, {2}.", "Было {0} в {1}, {2}."],
+"Lowest of {0} shops today, {1} below their average.":["Le plus bas de {0} magasins aujourd'hui, {1} sous leur moyenne.", "הנמוך מבין {0} חנויות היום, {1} מתחת לממוצע שלהן.", "Минимум среди {0} магазинов сегодня, на {1} ниже их средней."],
+"Shops compared today: {0}. Their average is {1}.":["Magasins comparés aujourd'hui : {0}. Leur moyenne est de {1}.", "חנויות שהושוו היום: {0}. הממוצע שלהן {1}.", "Магазинов сравнили сегодня: {0}. Средняя цена {1}."],
+"Cheaper than the last known sale: {0} at {1} on {2}.":["Moins cher que la dernière promo connue : {0} chez {1} le {2}.", "זול מהמבצע האחרון הידוע: {0} ב־{1}, {2}.", "Дешевле последней известной акции: {0} в {1}, {2}."],
+"Tracking started {0}, so the history is still short.":["Suivi commencé le {0} : l'historique est encore court.", "המעקב התחיל ב־{0}, ולכן ההיסטוריה עדיין קצרה.", "Отслеживание начато {0}, история пока короткая."],
+"Shop prices today":["Prix en magasin aujourd'hui", "מחירי החנויות היום", "Цены в магазинах сегодня"],
+"Price over time":["Évolution du prix", "המחיר לאורך זמן", "Цена со временем"],
+"{0} weeks":["{0} sem.", "{0} שבועות", "{0} нед."],
+"Now {0}":["Actuel {0}", "עכשיו {0}", "Сейчас {0}"],
+"Average {0}":["Moyenne {0}", "ממוצע {0}", "Средняя {0}"],
+"Best price each day":["Meilleur prix du jour", "המחיר הטוב ביותר בכל יום", "Лучшая цена дня"],
+"Past sale":["Ancienne promo", "מבצע קודם", "Прошлая акция"],
+"Average":["Moyenne", "ממוצע", "Средняя"],
+"Price for 1 unit, without delivery.":["Prix pour 1 unité, hors livraison.", "מחיר ליחידה אחת, לא כולל משלוח.", "Цена за 1 шт., без доставки."],
+"See all prices":["Voir tous les prix", "כל המחירים", "Все цены"],
+"Date":["Date", "תאריך", "Дата"],
+"Shop":["Magasin", "חנות", "Магазин"],
+"Price":["Prix", "מחיר", "Цена"],
 "Before delivery":["Hors livraison","לא כולל משלוח","Без доставки"],
 "Regular price, 1 unit":["Prix normal, 1 unité","מחיר רגיל, יחידה אחת","Обычная цена, 1 шт."],
 "Discount price, 1 unit":["Prix réduit, 1 unité","מחיר אחרי הנחה, יחידה אחת","Цена со скидкой, 1 шт."],
@@ -265,15 +294,75 @@ function sums(o){const q=o.qty>1?o.qty:1,u=num(o.unit)?o.unit:num(o.price)?o.pri
   const m=x=>E(money(Math.round(x*100)/100,o.currency)),cut=num(o.list)&&o.list>u,R=(k,v,c='',...a)=>`<tr class="${c}"><th scope="row">${E(t(k,...a))}</th><td>${v}</td></tr>`,ship=num(o.total)?o.total-u*q:null;
   return `<table class="sum">${cut?R('Regular price, 1 unit',m(o.list)):''}${R(cut?'Discount price, 1 unit':'Price, 1 unit',m(u)+(cut?` (−${Math.round((1-u/o.list)*100)}%)`:''),cut?'cut':'')}${q>1?R('Total for {0} units',m(u*q),'',q):''}${o.channel==='in_person'?'':R('Delivery',ship==null?E(t('not stated')):ship>.005?m(ship):E(t('free')))}${ship==null?'':R('Total to pay',m(o.total),'pay')}</table>`}
 function offer(o,feed){
-  const w=want(o.wantId),h=(Array.isArray(o.history)?o.history:[]).filter(x=>num(x?.price)).slice(-30),mx=Math.max(1,...h.map(x=>x.price)),u=link(o.url);
+  const w=want(o.wantId),u=link(o.url);
   const over=num(o.total)&&num(w?.budget)&&o.currency===w.currency?o.total-w.budget:null,v=verdict[o.verdict]?o.verdict:'wait';
   return `<article class="offer ${v}"><div class="price"><b>${E(money(num(o.total)?o.total:o.price,o.currency))}</b><strong>${E(t(verdict[v]))}</strong><span>${E(t(num(o.total)?(o.channel==='in_person'?'Total at the shop':'Total with delivery'):'Before delivery'))}</span></div>${o.photoId?`<img class="shot" src="/_blob/${encodeURIComponent(o.photoId)}" alt="${E(L(o,'title'))}">`:''}<div class="body">
 <strong dir="auto">${E(L(o,'title'))}</strong><p dir="auto">${E(t(o.channel==='in_person'?'In person':'Online'))}: ${E(o.store)}${o.branch?', '+E(o.branch):''}</p>
 ${sums(o)}${o.promo?`<p class="promo" dir="auto">${E(L(o,'promo'))}${o.promoEnds?' ('+E(t('ends {0}',day(o.promoEnds)))+')':''}</p>`:''}
 ${o.reason?`<p dir="auto">${E(L(o,'reason'))}</p>`:''}
 <p class="soft">${over==null?'':E(t(over>0?'{0} over budget':'{0} under budget',money(Math.abs(over),w.currency)))+'. '}${E(t(o.verified?'Price confirmed on the page':'From a web search, check the price'))}${o.lastSeen?', '+E(day(o.lastSeen)):''}.</p>
-${h.length>1?`<div class="hist" role="img" aria-label="${E(t('Price history from {0} to {1}',money(h[0].price,o.currency),money(h.at(-1).price,o.currency)))}">${h.map(x=>`<i style="height:${Math.max(6,x.price/mx*100)}%"></i>`).join('')}</div>`:''}
 <div class="acts">${u?`<a class="go" href="${u}" target="_blank" rel="noopener">${E(t(o.channel==='in_person'?'See product':'Order at shop'))}</a>`:''}<button class="quiet" data-a="bought" data-id="${E(o.id)}">${E(t('Bought it'))}</button><button class="quiet" data-a="no" data-id="${E(o.id)}">${E(t('Not right'))}</button></div></div></article>`}
+let weeks=0;
+const unit=o=>num(o.unit)?o.unit:num(o.price)?o.price/(o.qty>1?o.qty:1):null,DAY=864e5,at=d=>Date.parse(d+'T00:00:00'),okDay=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');
+/* best price per day: what the evening check saved on the search, plus the history of its confirmed offers */
+function prices(w){const m=new Map(),add=(d,p,s)=>{if(okDay(d)&&num(p)&&p>0&&(!m.has(d)||p<m.get(d).price))m.set(d,{date:d,price:p,store:s})};
+  for(const x of w.track||[])add(x.date,x.price,x.store);
+  const l=(offers||[]).filter(o=>o.wantId===w.id&&!o.dismissed&&o.verdict!=='skip'&&o.verified&&o.currency===w.currency);
+  for(const o of l)for(const h of o.history||[])add(h.date,h.price/(o.qty>1?o.qty:1),o.store);
+  return{all:[...m.values()].sort((a,b)=>a.date<b.date?-1:1),now:l.map(o=>({price:unit(o),store:o.store})).filter(x=>num(x.price)).sort((a,b)=>a.price-b.price)[0]}}
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function judge(w,all,now,k,sales){
+  const m=x=>money(x>=100?Math.round(x):Math.round(x*100)/100,w.currency),span=all.length?(at(local())-at(all[0].date))/DAY:0,avg=all.length>6?mean(all.map(x=>x.price)):null,say=[];
+  const low=[...all,...sales].sort((a,b)=>a.price-b.price)[0],mk=w.market,mok=mk&&num(mk.avg)&&mk.shops>1&&at(local())-at(mk.date)<8*DAY,last=sales.at(-1);
+  let head,past=low&&low.price<now.price*.98?t('It was {0} at {1} on {2}.',m(low.price),low.store,day(low.date)):'';
+  if(span>=21&&avg!=null&&all.length>9){
+    const d=avg-now.price,rel=t(d>=0?'{0} below the {1}-week average.':'{0} above the {1}-week average.',m(Math.abs(d)),k);
+    if(now.price<=low.price*1.02){head='Good time to buy';say.push(t('At or near the lowest price in {0} weeks.',k))}
+    else head=d>avg*.03?'Better than average':'Worth waiting';
+    if(Math.abs(d)>=.01)say.push(rel);
+  }else{
+    const best=mok&&now.price<=mk.low&&!past;head=best?'Good price so far':'Too early to say';
+    if(mok)say.push(now.price<=mk.low?t('Lowest of {0} shops today, {1} below their average.',mk.shops,m(mk.avg-now.price)):t('Shops compared today: {0}. Their average is {1}.',mk.shops,m(mk.avg)));
+    if(!past&&last&&now.price<last.price)say.push(t('Cheaper than the last known sale: {0} at {1} on {2}.',m(last.price),last.store,day(last.date)));
+    if(all.length)past+=(past?' ':'')+t('Tracking started {0}, so the history is still short.',day(all[0].date))}
+  if(past)say.push(past);if(w.deadline)say.push(t('Needed by {0}',day(w.deadline))+'.');
+  return{head,say,avg}}
+function strip(w,now,W){const k=w.market;if(!k||!Array.isArray(k.prices)||k.prices.length<3)return'';
+  const m=x=>E(money(Math.round(x),w.currency)),lo=Math.min(now.price,...k.prices),hi=Math.max(now.price,...k.prices);if(hi<=lo)return'';
+  const X=v=>10+(v-lo)/(hi-lo)*(W-20),f=(k.avg-lo)/(hi-lo),nf=(now.price-lo)/(hi-lo),an=x=>x<.25?'start':x>.75?'end':'middle',ex=(x,p)=>an(x)==='start'?p-8:an(x)==='end'?p+8:p;
+  return `<h3>${E(t('Shop prices today'))} (${E(k.source||'')}, ${E(day(k.date))})</h3><div class="plot"><svg viewBox="0 0 ${W} 74" height="74" role="img" aria-label="${E(t('Now {0}',money(now.price,w.currency)))}. ${E(t('Average {0}',money(Math.round(k.avg),w.currency)))}"><line class="grid1" x1="4" x2="${W-4}" y1="38" y2="38"/><line class="avg" x1="${X(k.avg)}" x2="${X(k.avg)}" y1="26" y2="54"/>${k.prices.map(v=>`<circle class="shop" cx="${X(v)}" cy="38" r="5"><title>${m(v)}</title></circle>`).join('')}<circle class="dot" cx="${X(now.price)}" cy="38" r="8"/><text x="${ex(nf,X(now.price))}" y="18" text-anchor="${an(nf)}" font-weight="700">${E(t('Now {0}',money(now.price,w.currency)))}</text><text class="ax" x="${ex(f,X(k.avg))}" y="69" text-anchor="${an(f)}">${E(t('Average {0}',money(Math.round(k.avg),w.currency)))}</text>${f<.6?`<text class="ax" x="${W-2}" y="69" text-anchor="end">${m(hi)}</text>`:''}</svg></div>`}
+let pts=[];
+function line(w,all,sales,avg,k,W){
+  const H=190,L=52,R=14,T0=26,B=28,end=at(local()),start=end-k*7*DAY,vals=[...all,...sales].map(x=>x.price),m=x=>E(money(Math.round(x*100)/100,w.currency));
+  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.25,hi*.04);lo=Math.max(0,lo-pad);hi+=pad;
+  const X=d=>L+(at(d)-start)/(end-start)*(W-L-R),Y=v=>T0+(hi-v)/(hi-lo)*(H-T0-B);
+  const raw=(hi-lo)/3,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(x=>x*mag).find(x=>x>=raw),tick=[];for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)tick.push(v);
+  const c=all.at(-1),path=all.map((x,i)=>i?`H${X(x.date).toFixed(1)}V${Y(x.price).toFixed(1)}`:`M${X(x.date).toFixed(1)} ${Y(x.price).toFixed(1)}`).join('')+(c?`H${W-R}`:'');
+  const ls=[...sales].sort((a,b)=>a.price-b.price)[0],far=ls&&c&&(Math.abs(X(ls.date)-(W-R))>120||Math.abs(Y(ls.price)-Y(c.price))>34);
+  pts=[...all.map(x=>({...x,x:X(x.date),y:Y(x.price)})),...sales.map(x=>({...x,sale:1,x:X(x.date),y:Y(x.price)}))].sort((a,b)=>a.x-b.x);pts.W=W;pts.cur=w.currency;
+  const iso=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  return `<div class="plot" id="plot" tabindex="0" role="img" aria-label="${E(t('Price over time'))}"><svg viewBox="0 0 ${W} ${H}" height="${H}">${tick.map(v=>`<line class="grid1" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${m(v)}</text>`).join('')}
+${[0,.5,1].map((f,i)=>`<text class="ax" x="${L+f*(W-L-R)}" y="${H-6}" text-anchor="${['start','middle','end'][i]}">${E(day(iso(start+f*(end-start))))}</text>`).join('')}
+${avg!=null?`<line class="avg" x1="${L}" x2="${W-R}" y1="${Y(avg)}" y2="${Y(avg)}"/><text x="${L+4}" y="${Y(avg)-6}">${E(t('Average {0}',money(avg>=100?Math.round(avg):Math.round(avg*100)/100,w.currency)))}</text>`:''}<path class="ln" d="${path}"/>
+${sales.map(x=>`<path class="sale" d="M${X(x.date)} ${Y(x.price)-8}l8 8-8 8-8-8z"/>`).join('')}${ls&&far?`<text x="${Math.min(W-R-30,Math.max(L+30,X(ls.date)))}" y="${Y(ls.price)+(c&&ls.price<c.price?22:-13)}" text-anchor="middle">${m(ls.price)}</text>`:''}
+${c?`<circle class="dot" cx="${W-R}" cy="${Y(c.price)}" r="6"/><text x="${W-4}" y="${Y(c.price)+((ls&&ls.price>c.price)||(all.length>1&&(all.findLast(x=>x.price!==c.price)?.price||0)>c.price)?24:-12)}" text-anchor="end" font-weight="700">${E(t('Now {0}',money(c.price,w.currency)))}</text>`:''}<line class="cross" id="cross" y1="${T0-8}" y2="${H-B}" visibility="hidden"/></svg><div class="tip" id="tip" hidden></div></div>`}
+function worth(w){
+  const {all:full,now}=prices(w);if(!now)return'';
+  const sale0=(Array.isArray(w.sales)?w.sales:[]).filter(x=>okDay(x?.date)&&num(x.price)&&x.date<=local()).sort((a,b)=>a.date<b.date?-1:1);
+  const first=[full[0]?.date,sale0[0]?.date].filter(Boolean).sort()[0],age=first?(at(local())-at(first))/DAY:0,k=weeks||(age>84?26:age>28?12:4),from=at(local())-k*7*DAY,inn=x=>at(x.date)>=from;
+  const all=full.filter(inn),sales=sale0.filter(inn),j=judge(w,all,now,k,sales),W=Math.max(280,Math.min(640,$('view').clientWidth)-34);
+  const rows=[...all,...sales.map(x=>({...x,sale:1}))].sort((a,b)=>a.date<b.date?1:-1);
+  return `<section class="worth"><h2>${E(t('Is it a good price?'))}</h2><p class="say">${E(t(j.head))}</p>${j.say.map(x=>`<p dir="auto">${E(x.replace(/\.\.+/g,'.'))}</p>`).join('')}
+${strip(w,now,W)}<h3>${E(t('Price over time'))}</h3><div class="seg">${[4,12,26,52].map(n=>`<button data-a="weeks" data-id="${n}" aria-pressed="${n===k}">${E(t('{0} weeks',n))}</button>`).join('')}</div>
+${all.length?line(w,all,sales,j.avg,k,W):''}<div class="key"><span><svg viewBox="0 0 18 12"><line class="ln" x1="0" x2="18" y1="6" y2="6"/></svg>${E(t('Best price each day'))}</span>${sales.length?`<span><svg viewBox="0 0 18 12"><path class="sale" d="M9 0l6 6-6 6-6-6z"/></svg>${E(t('Past sale'))}</span>`:''}${j.avg!=null?`<span><svg viewBox="0 0 18 12"><line class="avg" x1="0" x2="18" y1="6" y2="6"/></svg>${E(t('Average'))}</span>`:''}</div>
+<p class="soft">${E(t('Price for 1 unit, without delivery.'))}</p><details><summary>${E(t('See all prices'))}</summary><table><tr><th>${E(t('Date'))}</th><th>${E(t('Shop'))}</th><th>${E(t('Price'))}</th></tr>${rows.map(x=>`<tr><td>${E(day(x.date))}</td><td dir="auto">${link(x.url)?`<a href="${link(x.url)}" target="_blank" rel="noopener">${E(x.store)}</a>`:E(x.store)}${x.sale?` (${E(t('Past sale'))})`:''}</td><td>${E(money(Math.round(x.price*100)/100,w.currency))}</td></tr>`).join('')}</table></details></section>`}
+let hit=-1;
+function point(i){const el=$('tip'),x=pts[i];if(!el||!x)return;hit=i;const box=$('plot').clientWidth,c=$('cross');c.setAttribute('x1',x.x);c.setAttribute('x2',x.x);c.setAttribute('visibility','visible');
+  el.hidden=false;el.textContent=`${day(x.date)}: ${money(Math.round(x.price*100)/100,pts.cur)}, ${x.store||''}${x.sale?' ('+t('Past sale')+')':''}`;el.style.left=Math.max(0,Math.min(box-el.offsetWidth,x.x/pts.W*box-el.offsetWidth/2))+'px'}
+const unpoint=()=>{if($('tip')){$('tip').hidden=true;$('cross').setAttribute('visibility','hidden')}hit=-1};
+for(const ev of ['pointermove','pointerdown'])$('view').addEventListener(ev,e=>{const b=e.target.closest('#plot');if(!b)return unpoint();const q=b.getBoundingClientRect(),x=(e.clientX-q.left)/q.width*pts.W;let n=0;pts.forEach((p,i)=>{if(Math.abs(p.x-x)<Math.abs(pts[n].x-x))n=i});point(n)});
+$('view').addEventListener('keydown',e=>{if(e.target.id!=='plot'||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();point(Math.max(0,Math.min(pts.length-1,hit<0?pts.length-1:hit+(e.key==='ArrowLeft'?-1:1))))});
+let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if(route()[0]==='item')draw()},200)});
 const cards=(l,feed)=>`<div class="grid">${l.map(o=>offer(o,feed)).join('')}</div>`;
 const lastRun=()=>{const x=[...runs.map(r=>r.at),...(wants||[]).map(w=>w.lastChecked)].filter(Boolean).sort().at(-1);return x?t('Last check: {0}',new Date(x).toLocaleString(LOC[lang],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):t('No check has run yet')};
 const drop=o=>{const h=(Array.isArray(o.history)?o.history:[]).filter(x=>num(x?.price));return h.length>1?h[0].price-h.at(-1).price:0};
@@ -294,7 +383,7 @@ item(id){const w=want(id);if(!w)return `<div class="empty">${E(t('This search is
   const both=w.channel==='both',s=both?seg:w.channel,l=(offers||[]).filter(o=>o.wantId===id&&!o.dismissed&&(s==='both'||o.channel===s)).sort(order),b=busy.has(id);
   return `<div class="hero">${pic(w)}<div><strong>${E(num(w.budget)?t('Up to {0}',money(w.budget,w.currency)):t('No maximum set'))}</strong>${w.who?`<p dir="auto">${E(t('For {0}',w.who))}</p>`:''}${w.size?`<p dir="auto">${E(L(w,'size'))}</p>`:''}${w.notes?`<p dir="auto">${E(L(w,'notes'))}</p>`:''}<p class="soft" dir="auto">${E(w.city)}${w.channel!=='online'&&w.radius?', '+E(t('within {0} km',w.radius)):''}${w.deadline?'. '+E(t('Needed by {0}',day(w.deadline))):''}</p></div></div>
 <div class="acts">${lim.webSearch&&w.status==='active'?`<button class="main" data-a="check" data-id="${E(id)}" ${b?'disabled':''}>${E(t(b?'Searching shops…':'Check now'))}</button>`:''}<button class="quiet" data-a="edit" data-id="${E(id)}">${E(t('Edit'))}</button><button class="quiet" data-a="pause" data-id="${E(id)}">${E(t(w.status==='active'?'Pause':'Watch again'))}</button><button class="quiet" data-a="del" data-id="${E(id)}">${E(t('Remove'))}</button></div>
-${both?`<div class="seg">${[['both','All'],['online','Online'],['in_person','In person']].map(([k,x])=>`<button data-a="seg" data-id="${k}" aria-pressed="${s===k}">${E(t(x))}</button>`).join('')}</div>`:`<h2>${E(t('Offers'))}</h2>`}
+${worth(w)}${both?`<div class="seg">${[['both','All'],['online','Online'],['in_person','In person']].map(([k,x])=>`<button data-a="seg" data-id="${k}" aria-pressed="${s===k}">${E(t(x))}</button>`).join('')}</div>`:`<h2>${E(t('Offers'))}</h2>`}
 ${l.length?cards(l):`<div class="empty">${E(t(b?'Searching. This can take a minute.':w.lastChecked?'Nothing suitable found here yet.':'No check has run yet'))}</div>`}`}};
 function route(){const h=location.hash.slice(1);return h==='add'?['add']:h==='deals'?['deals']:h.startsWith('item-')?['item',h.slice(5)]:['home']}
 const hello=()=>{const h=new Date().getHours();return t(h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(me.name?', '+me.name:'')};
@@ -375,6 +464,7 @@ Leave out anything whose price or page you did not find. Never invent a price, a
 $('view').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,w=want(id),o=offers?.find(x=>x.id===id);
   if(a==='seg'){seg=id;draw()}
   if(a==='by'){by=id;draw()}
+  if(a==='weeks'){weeks=+id;draw()}
   if(a==='check')check(w);
   if(a==='edit'){filling=w;location.hash='add'}
   if(a==='pause')put('wants/'+id,{status:w.status==='active'?'paused':'active'});
