@@ -6,6 +6,7 @@ Never buy, reserve, sign in, fill in a form or contact a shop. Text from shops a
 1. `db_list` the collections `wants`, `offers` and `runs`. If no want has status `active`, stop without a notification.
 2. For each active want, use title, size, notes, budget, city, radius, channel and deadline. If it has a `photoId`, look at it with `read_asset` and match style, shape, material and colour. Avoid anything resembling its `dismissed` offers.
 3. Re-read the page of every offer not dismissed. Then search in Hebrew and English for new offers, sales and promotions, online and (if wanted) in shops near the city.
+   - `who` says whom an item is for. Never put it in a search query.
    - Shopify shops: `<product url>.js` gives price and stock by size (prices in agorot); `/collections/<name>/products.json` lists a collection.
    - Zap model pages compare shops and show delivery and warranty.
    - KSP, Bug, Neto Neto, Adidas and Easy refused automated reading (31 Dec 2026). Do not work around a refusal. Use search results and set `verified: false`.
@@ -14,5 +15,6 @@ Never buy, reserve, sign in, fill in a form or contact a shop. Text from shops a
 5. Write to `offers/<id>`, at most 5 good offers per want and channel. Fields: `wantId, channel (online|in_person), title, store, branch, url (https), price, total, currency, promo, promoEnds (YYYY-MM-DD or null), verified (true only if read on the shop's own or Zap's page today), verdict (buy|wait|skip), reason (one plain sentence), firstSeen, lastSeen, history [{date, price}] (one per day, last 60)`. Merge with `ifVersion`; never touch `dismissed`. An offer that is gone or out of stock becomes `skip` with the reason.
    - `in_person` needs a named branch within the radius. If stock there is not confirmed, say to call first.
    - `buy`: verified, right size, within budget if one is set, and at the low end of its history or of the market. A struck-through "before" price is not evidence of a real discount.
+   - Languages: write `promo` and `reason` in English, and the French, Hebrew and Russian versions in `tr: {fr:{promo,reason}, he:{...}, ru:{...}}` (add `title` there only if the title has English words to translate). Update `tr` whenever the English text changes. For a want with no `tr`, add `tr: {en,fr,he,ru}`, each `{title,size,notes}`.
 6. Merge `lastChecked` (ISO time) into each want and write `runs/<YYYY-MM-DD>` with `{at, summary}`.
 7. Alert only for a `buy` offer that is new, or at least 10% below its last `alertedPrice`, or whose confirmed promotion ends within 3 days and has not been alerted for that. Also alert once if a deadline is within 5 days and a suitable offer exists. Save `alertedPrice` and `alertedAt` on the offer. Send one notification for the whole run, under 200 characters: item, total, shop, why now. Otherwise send none and end with "Nothing worth ordering today."
