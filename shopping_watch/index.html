@@ -35,7 +35,7 @@ main .main{background:var(--tag);color:var(--ontag);border-color:var(--tag)}
 .price{background:var(--deep);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between}
 .price b{font:500 36px/1.1 var(--serif)}
 .skip .price,.wait .price{background:var(--tile);color:var(--ink)}
-.price span{flex-basis:100%;font-size:15px}.sum{margin:8px 0;padding:8px 0;border-block:1px solid var(--line)}.sum s{color:var(--soft);font-weight:400}
+.price span{flex-basis:100%;font-size:15px}.sum{width:100%;border-collapse:collapse;margin:10px 0;border-block:1px solid var(--line)}.sum th{font-weight:400;text-align:start;padding:5px 0}.sum td{text-align:end;padding:5px 0;white-space:nowrap}.cut{color:var(--red);font-weight:700}.cut th{font-weight:700}.pay{font-weight:700;border-top:1px solid var(--line)}.pay th{font-weight:700}.shot{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
 .body{padding:12px 14px}
 .soft{color:var(--soft);font-size:14px}.promo{color:var(--red);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -104,8 +104,12 @@ html[lang=he] [dir=auto],html[lang=he] input{text-align:right}html:not([lang=he]
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
 "Before delivery":["Hors livraison","לא כולל משלוח","Без доставки"],
-"usual price {0}":["prix habituel {0}","מחיר רגיל {0}","обычная цена {0}"],
-"Delivery: {0}":["Livraison : {0}","משלוח: {0}","Доставка: {0}"],
+"Regular price, 1 unit":["Prix normal, 1 unité","מחיר רגיל, יחידה אחת","Обычная цена, 1 шт."],
+"Discount price, 1 unit":["Prix réduit, 1 unité","מחיר אחרי הנחה, יחידה אחת","Цена со скидкой, 1 шт."],
+"Price, 1 unit":["Prix, 1 unité","מחיר, יחידה אחת","Цена, 1 шт."],
+"Total for {0} units":["Total pour {0} unités","סה״כ עבור {0} יחידות","Итого за {0} шт."],
+"Delivery":["Livraison","משלוח","Доставка"],
+"Total to pay":["Total à payer","סה״כ לתשלום","Итого к оплате"],
 "free":["gratuite","חינם","бесплатно"],
 "not stated":["non indiquée","לא צוין","не указана"],
 "Back":["Retour", "חזרה", "Назад"],
@@ -256,15 +260,14 @@ const want=i=>wants?.find(w=>w.id===i&&w.status!=='deleted');
 const shown=()=>(offers||[]).filter(o=>!o.dismissed&&want(o.wantId)?.status==='active');
 const S=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const icon=c=>S({'Furniture and home':'M5 11V7h14v4M3 11h3v4h12v-4h3v7H3zM5 18v2M19 18v2',Clothing:'M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z',Kids:'M7 3h10l1 18h-4l-2-12-2 12H6zM7 6h10',Shoes:'M3 8v9h18v-3c-5 0-8-2-10-6zM3 14h8',Appliances:'M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 5h-2M8 5V3M12 5V3',Electronics:'M4 5h16v11H4zM9 20h6M12 16v4'}[c]||'M3 12V4h8l10 10-8 8zM7 8h.01');
-const pic=w=>w?.photoId?`<img class="pic" src="/_blob/${encodeURIComponent(w.photoId)}" alt="">`:`<span class="pic">${icon(w?.category)}</span>`;
+const pic=w=>{const id=w?.photoId||(offers||[]).filter(o=>o.wantId===w?.id&&!o.dismissed&&o.photoId).sort(order)[0]?.photoId;return id?`<img class="pic" src="/_blob/${encodeURIComponent(id)}" alt="">`:`<span class="pic">${icon(w?.category)}</span>`};
 function sums(o){const q=o.qty>1?o.qty:1,u=num(o.unit)?o.unit:num(o.price)?o.price/q:null;if(u==null)return'';
-  const m=x=>E(money(x,o.currency)),ship=o.channel==='in_person'?'':`<br>${E(t('Delivery: {0}',num(o.total)?(o.total-u*q>.005?money(Math.round((o.total-u*q)*100)/100,o.currency):t('free')):t('not stated')))}`;
-  const list=num(o.list)&&o.list>u;if(q===1&&!list&&!ship)return'';
-  return `<p class="sum"><strong>${q>1?q+' × ':''}<bdi>${m(u)}</bdi></strong>${list?` <s>${E(t('usual price {0}',money(o.list,o.currency)))}</s>`:''}${ship}</p>`}
+  const m=x=>E(money(Math.round(x*100)/100,o.currency)),cut=num(o.list)&&o.list>u,R=(k,v,c='',...a)=>`<tr class="${c}"><th scope="row">${E(t(k,...a))}</th><td>${v}</td></tr>`,ship=num(o.total)?o.total-u*q:null;
+  return `<table class="sum">${cut?R('Regular price, 1 unit',m(o.list)):''}${R(cut?'Discount price, 1 unit':'Price, 1 unit',m(u)+(cut?` (−${Math.round((1-u/o.list)*100)}%)`:''),cut?'cut':'')}${q>1?R('Total for {0} units',m(u*q),'',q):''}${o.channel==='in_person'?'':R('Delivery',ship==null?E(t('not stated')):ship>.005?m(ship):E(t('free')))}${ship==null?'':R('Total to pay',m(o.total),'pay')}</table>`}
 function offer(o,feed){
   const w=want(o.wantId),h=(Array.isArray(o.history)?o.history:[]).filter(x=>num(x?.price)).slice(-30),mx=Math.max(1,...h.map(x=>x.price)),u=link(o.url);
   const over=num(o.total)&&num(w?.budget)&&o.currency===w.currency?o.total-w.budget:null,v=verdict[o.verdict]?o.verdict:'wait';
-  return `<article class="offer ${v}"><div class="price"><b>${E(money(num(o.total)?o.total:o.price,o.currency))}</b><strong>${E(t(verdict[v]))}</strong><span>${E(t(num(o.total)?(o.channel==='in_person'?'Total at the shop':'Total with delivery'):'Before delivery'))}</span></div><div class="body">
+  return `<article class="offer ${v}"><div class="price"><b>${E(money(num(o.total)?o.total:o.price,o.currency))}</b><strong>${E(t(verdict[v]))}</strong><span>${E(t(num(o.total)?(o.channel==='in_person'?'Total at the shop':'Total with delivery'):'Before delivery'))}</span></div>${o.photoId?`<img class="shot" src="/_blob/${encodeURIComponent(o.photoId)}" alt="${E(L(o,'title'))}">`:''}<div class="body">
 <strong dir="auto">${E(L(o,'title'))}</strong><p dir="auto">${E(t(o.channel==='in_person'?'In person':'Online'))}: ${E(o.store)}${o.branch?', '+E(o.branch):''}</p>
 ${sums(o)}${o.promo?`<p class="promo" dir="auto">${E(L(o,'promo'))}${o.promoEnds?' ('+E(t('ends {0}',day(o.promoEnds)))+')':''}</p>`:''}
 ${o.reason?`<p dir="auto">${E(L(o,'reason'))}</p>`:''}
